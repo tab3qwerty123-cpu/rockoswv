@@ -1,0 +1,1432 @@
+:root {
+    --primary-bg: rgba(18, 24, 32, 0.55);
+    --primary-border: rgba(255, 255, 255, 0.1);
+    --glow-color: rgba(0, 210, 255, 0.4);
+    
+    --text-main: #e2e8f0;
+    --text-muted: #94a3b8;
+    
+    --color-accent: #00d2ff;
+    --color-success: #00f685;
+    --color-warning: #ffb800;
+    --color-danger: #ff4a5a;
+    
+    --font-sans: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --font-mono: 'Fira Code', Consolas, Monaco, "Andale Mono", monospace;
+    
+    --border-radius-lg: 20px;
+    --border-radius-md: 12px;
+    --border-radius-sm: 8px;
+    
+    --shadow-premium: 0 20px 50px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+}
+
+body, html {
+    width: 100dvw;
+    height: 100dvh;
+    overflow: hidden;
+    font-family: var(--font-sans);
+    color: var(--text-main);
+    background-color: #030712;
+}
+
+/* Glassmorphism utility */
+.glassmorphism {
+    background: var(--primary-bg);
+    backdrop-filter: blur(14px) saturate(180%);
+    -webkit-backdrop-filter: blur(14px) saturate(180%);
+    border: 1px solid var(--primary-border);
+    box-shadow: var(--shadow-premium);
+}
+
+/* Desktop Workspace with cosmic space theme */
+#desktop {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background-image: url('wallpaper.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Cosmic particle stars */
+#desktop::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: 
+        radial-gradient(white, rgba(255,255,255,.2) 2px, transparent 40px),
+        radial-gradient(white, rgba(255,255,255,.15) 1px, transparent 30px),
+        radial-gradient(white, rgba(255,255,255,.1) 2px, transparent 40px);
+    background-size: 550px 550px, 350px 350px, 250px 250px;
+    background-position: 0 0, 40px 60px, 130px 270px;
+    opacity: 0.18;
+    pointer-events: none;
+}
+
+/* Top Bar Styling */
+#top-bar {
+    height: 28px;
+    background: #151515;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 16px;
+    z-index: 1000;
+}
+
+.top-bar-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-main);
+    font-family: var(--font-sans);
+    font-size: 0.85rem;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: var(--border-radius-sm);
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.top-bar-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.top-bar-clock {
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    color: var(--text-main);
+}
+
+.top-bar-status {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.top-bar-status svg {
+    opacity: 0.8;
+}
+
+/* Language selector */
+.lang-selector {
+    position: relative;
+}
+
+#lang-btn {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--text-main);
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    padding: 3px 8px;
+    border-radius: 4px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.lang-dropdown {
+    position: absolute;
+    right: 0;
+    top: 28px;
+    background: rgba(15, 23, 42, 0.95);
+    border: 1px solid var(--primary-border);
+    border-radius: var(--border-radius-sm);
+    list-style: none;
+    padding: 4px 0;
+    width: 120px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+    display: none;
+}
+
+.lang-dropdown.show {
+    display: block;
+}
+
+.lang-dropdown li {
+    padding: 6px 12px;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.lang-dropdown li:hover {
+    background: var(--color-accent);
+    color: #030712;
+    font-weight: 500;
+}
+
+/* Desktop Grid Icons */
+#desktop-icons {
+    flex: 1;
+    position: relative;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    align-content: flex-start;
+    flex-wrap: wrap;
+    gap: 28px;
+    overflow: hidden;
+}
+
+.desktop-icon {
+    width: 90px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    text-align: center;
+    transition: transform 0.2s;
+}
+
+.desktop-icon:hover {
+    transform: translateY(-2px);
+}
+
+.icon-wrapper {
+    width: 64px;
+    height: 64px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    box-shadow: 0 8px 16px rgba(0,0,0,0.25);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.2s;
+}
+
+.desktop-icon:hover .icon-wrapper {
+    box-shadow: 0 12px 24px var(--glow-color);
+    border-color: var(--color-accent);
+}
+
+/* Icon colours matching GNOME accents */
+.installer-icon {
+    background: linear-gradient(135deg, #1e3a8a, #3b82f6);
+}
+.terminal-icon {
+    background: linear-gradient(135deg, #1f2937, #111827);
+}
+.sysinfo-icon {
+    background: linear-gradient(135deg, #064e3b, #10b981);
+}
+.filemanager-icon {
+    background: linear-gradient(135deg, #78350f, #f59e0b);
+}
+
+.icon-label {
+    font-size: 0.8rem;
+    font-weight: 500;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+    letter-spacing: 0.2px;
+}
+
+/* Floating Window Framework */
+.window {
+    position: absolute;
+    top: 80px;
+    left: 100px;
+    width: 760px;
+    height: 520px;
+    border-radius: var(--border-radius-lg);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    resize: both;
+    min-width: 400px;
+    min-height: 300px;
+    animation: openWindow 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.window.maximized {
+    border-radius: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+@keyframes openWindow {
+    from {
+        opacity: 0;
+        transform: scale(0.92) translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+.window-header {
+    height: 44px;
+    background: rgba(15, 23, 42, 0.4);
+    border-bottom: 1px solid var(--primary-border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 16px;
+    cursor: move;
+}
+
+.window-title {
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.win-title-icon {
+    opacity: 0.7;
+}
+
+.window-controls {
+    display: flex;
+    gap: 8px;
+}
+
+.win-control-btn {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    position: relative;
+    opacity: 0.75;
+    transition: opacity 0.2s;
+}
+
+.win-control-btn:hover {
+    opacity: 1;
+}
+
+.win-control-btn.close { background-color: var(--color-danger); }
+.win-control-btn.maximize { background-color: var(--color-success); }
+.win-control-btn.minimize { background-color: var(--color-warning); }
+
+.window-body {
+    flex: 1;
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    background: rgba(10, 15, 30, 0.35);
+}
+
+/* OS Installer Styling */
+.installer-sidebar {
+    width: 200px;
+    background: rgba(7, 11, 22, 0.5);
+    border-right: 1px solid var(--primary-border);
+    display: flex;
+    flex-direction: column;
+    padding: 24px 16px;
+}
+
+.installer-logo {
+    font-size: 1.5rem;
+    font-weight: 800;
+    margin-bottom: 32px;
+    text-align: center;
+    letter-spacing: 1px;
+}
+
+.logo-rock { color: var(--color-accent); }
+.logo-os { color: white; }
+
+.installer-steps {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.installer-steps li {
+    font-size: 0.8rem;
+    padding: 10px 14px;
+    border-radius: var(--border-radius-sm);
+    color: var(--text-muted);
+    font-weight: 500;
+    transition: all 0.2s;
+}
+
+.installer-steps li.active {
+    background: rgba(0, 210, 255, 0.15);
+    border-left: 3px solid var(--color-accent);
+    color: white;
+}
+
+.installer-steps li.completed {
+    color: var(--color-success);
+    text-decoration: line-through;
+    opacity: 0.6;
+}
+
+.installer-main {
+    flex: 1;
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+}
+
+.installer-content-step {
+    display: none;
+    flex-direction: column;
+    height: 100%;
+}
+
+.installer-content-step.active {
+    display: flex;
+}
+
+.installer-content-step h2 {
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.installer-content-step p {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+    margin-bottom: 24px;
+}
+
+/* Language selector buttons in installer */
+.lang-selection-boxes {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.lang-box {
+    flex: 1;
+    height: 100px;
+    border-radius: var(--border-radius-md);
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--primary-border);
+    color: var(--text-main);
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.2s;
+}
+
+.lang-box:hover {
+    background: rgba(0, 210, 255, 0.08);
+    border-color: var(--color-accent);
+}
+
+.lang-box.active {
+    background: rgba(0, 210, 255, 0.15);
+    border-color: var(--color-accent);
+    box-shadow: 0 0 15px rgba(0, 210, 255, 0.2);
+}
+
+.lang-box .flag {
+    font-size: 2rem;
+}
+
+.lang-box .name {
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+/* Arch Check Cards */
+.arch-test-container {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.arch-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--primary-border);
+    border-radius: var(--border-radius-md);
+    padding: 16px;
+}
+
+.arch-title {
+    font-size: 0.9rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.arch-status {
+    font-size: 0.8rem;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.status-success {
+    color: var(--color-success);
+}
+
+/* Installer form groups */
+.form-group {
+    margin-bottom: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.form-group label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+.form-group input {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--primary-border);
+    border-radius: var(--border-radius-sm);
+    height: 38px;
+    padding: 0 12px;
+    color: white;
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.form-group input:focus {
+    border-color: var(--color-accent);
+}
+
+/* Button UI */
+.btn {
+    height: 38px;
+    padding: 0 20px;
+    border-radius: var(--border-radius-sm);
+    font-family: var(--font-sans);
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+}
+
+.btn-primary {
+    background: var(--color-accent);
+    color: #030712;
+}
+
+.btn-primary:hover {
+    background: #4ae0ff;
+    box-shadow: 0 0 12px rgba(0, 210, 255, 0.4);
+}
+
+.btn-secondary {
+    background: rgba(255,255,255,0.08);
+    color: var(--text-main);
+    border: 1px solid var(--primary-border);
+}
+
+.btn-secondary:hover {
+    background: rgba(255,255,255,0.15);
+}
+
+.step-footer {
+    margin-top: auto;
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+.step-footer-centered {
+    margin-top: 24px;
+    display: flex;
+    justify-content: center;
+}
+
+/* Installer logs box */
+.progress-bar-wrapper {
+    height: 12px;
+    background: rgba(255,255,255,0.08);
+    border-radius: var(--border-radius-sm);
+    overflow: hidden;
+    margin-bottom: 8px;
+    border: 1px solid var(--primary-border);
+}
+
+.progress-bar {
+    height: 100%;
+    width: 0;
+    background: linear-gradient(90deg, var(--color-accent), var(--color-success));
+    transition: width 0.2s;
+}
+
+.progress-percent {
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.install-logs-box {
+    flex: 1;
+    background: rgba(0,0,0,0.5);
+    border: 1px solid var(--primary-border);
+    border-radius: var(--border-radius-md);
+    padding: 12px;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: #4ade80;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-height: 120px;
+    max-height: 160px;
+    scrollbar-width: thin;
+}
+
+.success-icon-wrapper {
+    display: flex;
+    justify-content: center;
+    margin: 24px 0;
+}
+
+.text-success {
+    color: var(--color-success);
+    filter: drop-shadow(0 0 10px rgba(0, 246, 133, 0.4));
+}
+
+/* Interactive Terminal App styling */
+.terminal-body {
+    flex-direction: column;
+    background: rgba(10, 12, 18, 0.92) !important;
+    padding: 16px;
+}
+
+.terminal-content {
+    flex: 1;
+    overflow-y: auto;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    line-height: 1.6;
+    color: #f3f4f6;
+    white-space: pre-wrap;
+    margin-bottom: 12px;
+    scrollbar-width: thin;
+}
+
+.terminal-welcome-text {
+    color: var(--text-muted);
+    margin-bottom: 12px;
+}
+
+.terminal-prompt-line {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+}
+
+.prompt-text {
+    color: var(--color-success);
+    font-weight: 600;
+}
+
+#terminal-input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: #f3f4f6;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+}
+
+.term-cmd-response {
+    margin-bottom: 12px;
+}
+
+/* System Monitor / Resource App styling */
+.sysinfo-body {
+    flex-direction: column;
+    padding: 24px;
+    overflow-y: auto;
+}
+
+.sysinfo-gauges {
+    display: flex;
+    gap: 24px;
+    margin-bottom: 24px;
+}
+
+.gauge-card {
+    flex: 1;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--primary-border);
+    border-radius: var(--border-radius-md);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.gauge-card h3 {
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 16px;
+    color: var(--text-muted);
+}
+
+.gauge-circle-wrapper {
+    position: relative;
+    width: 120px;
+    height: 120px;
+}
+
+.progress-ring {
+    transform: rotate(-90deg);
+}
+
+.progress-ring__bar {
+    transition: stroke-dashoffset 0.35s;
+    transform-origin: 50% 50%;
+}
+
+.gauge-value {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+.ram-details {
+    margin-top: 12px;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+}
+
+.sysinfo-specs {
+    background: rgba(255,255,255,0.02);
+    border: 1px solid var(--primary-border);
+    border-radius: var(--border-radius-md);
+    padding: 16px;
+}
+
+.sysinfo-specs h3 {
+    font-size: 0.9rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+    border-bottom: 1px solid var(--primary-border);
+    padding-bottom: 6px;
+}
+
+.specs-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.specs-table td {
+    padding: 8px 0;
+    font-size: 0.8rem;
+}
+
+.spec-label {
+    font-weight: 600;
+    color: var(--text-muted);
+    width: 180px;
+}
+
+.spec-val {
+    font-family: var(--font-mono);
+}
+
+/* File Manager Styling */
+.filemanager-body {
+    background: rgba(10, 15, 30, 0.15);
+}
+
+.files-sidebar {
+    width: 160px;
+    border-right: 1px solid var(--primary-border);
+    background: rgba(5, 7, 12, 0.4);
+    padding: 16px 8px;
+}
+
+.files-sidebar ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.files-sidebar li {
+    font-size: 0.8rem;
+    font-weight: 500;
+    padding: 8px 12px;
+    border-radius: var(--border-radius-sm);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.files-sidebar li.active {
+    background: rgba(245, 158, 11, 0.15);
+    color: #f59e0b;
+}
+
+.files-sidebar li:hover:not(.active) {
+    background: rgba(255,255,255,0.06);
+}
+
+.files-main {
+    flex: 1;
+    padding: 20px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+    grid-auto-rows: max-content;
+    gap: 16px;
+    overflow-y: auto;
+}
+
+.file-icon {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    text-align: center;
+    cursor: pointer;
+    padding: 8px;
+    border-radius: var(--border-radius-sm);
+    border: 1px solid transparent;
+    transition: all 0.2s;
+}
+
+.file-icon:hover {
+    background: rgba(255,255,255,0.06);
+    border-color: rgba(255,255,255,0.08);
+}
+
+.file-icon svg {
+    color: #f59e0b;
+}
+
+.file-icon.text-file svg {
+    color: #cbd5e1;
+}
+
+.file-label {
+    font-size: 0.75rem;
+    font-weight: 500;
+    word-break: break-all;
+    max-height: 2.4em;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* File Viewer Dialog Overlays */
+.file-viewer-dialog {
+    width: 500px;
+    max-height: 80%;
+    margin: auto;
+    border-radius: var(--border-radius-lg);
+    overflow: hidden;
+    outline: none;
+}
+
+.file-viewer-dialog::backdrop {
+    background: rgba(0,0,0,0.6);
+}
+
+.dialog-header {
+    height: 44px;
+    background: rgba(15, 23, 42, 0.7);
+    border-bottom: 1px solid var(--primary-border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 16px;
+}
+
+.dialog-header span {
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+.btn-close-dialog {
+    background: transparent;
+    border: none;
+    color: var(--text-main);
+    font-size: 1.5rem;
+    cursor: pointer;
+    outline: none;
+}
+
+.dialog-body {
+    padding: 16px;
+    overflow-y: auto;
+}
+
+.dialog-body pre {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    white-space: pre-wrap;
+    line-height: 1.5;
+}
+
+/* Web Browser styling */
+.browser-body {
+    flex-direction: column;
+}
+
+.browser-navbar {
+    height: 42px;
+    background: rgba(15, 23, 42, 0.7);
+    border-bottom: 1px solid var(--primary-border);
+    display: flex;
+    align-items: center;
+    padding: 0 12px;
+    gap: 8px;
+}
+
+.nav-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-main);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 4px;
+}
+
+.nav-btn:hover {
+    background: rgba(255,255,255,0.1);
+}
+
+.browser-url-input {
+    flex: 1;
+    background: rgba(0,0,0,0.3);
+    border: 1px solid var(--primary-border);
+    border-radius: 6px;
+    height: 28px;
+    padding: 0 12px;
+    color: #e2e8f0;
+    font-family: var(--font-sans);
+    font-size: 0.8rem;
+    outline: none;
+}
+
+.browser-url-input:focus {
+    border-color: var(--color-accent);
+}
+
+.browser-content {
+    flex: 1;
+    overflow-y: auto;
+    background: white;
+    color: #1e293b;
+    padding: 24px;
+}
+
+/* Bottom Taskbar/Panel (KDE Plasma style) */
+#dock-container {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    right: 0;
+    height: 44px;
+    width: 100%;
+    z-index: 1000;
+}
+
+#dock {
+    width: 100%;
+    height: 100%;
+    background: rgba(18, 24, 32, 0.85);
+    backdrop-filter: blur(12px) saturate(180%);
+    -webkit-backdrop-filter: blur(12px) saturate(180%);
+    border: none;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 16px;
+    box-shadow: 0 -5px 25px rgba(0, 0, 0, 0.35);
+    pointer-events: auto;
+}
+
+.panel-left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+#start-menu-btn {
+    width: 34px;
+    height: 34px;
+    background: transparent;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+}
+
+#start-menu-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+    box-shadow: 0 0 10px rgba(0, 210, 255, 0.2);
+}
+
+.start-logo {
+    width: 22px;
+    height: 22px;
+    filter: drop-shadow(0 0 4px rgba(0, 191, 255, 0.4));
+}
+
+#taskbar-apps {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.taskbar-tab {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 32px;
+    padding: 0 14px;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    cursor: pointer;
+    font-size: 0.8rem;
+    color: #cbd5e1;
+    font-weight: 500;
+    transition: all 0.2s;
+}
+
+.taskbar-tab:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.06);
+}
+
+.taskbar-tab.active {
+    background: rgba(0, 210, 255, 0.15);
+    border-color: rgba(0, 210, 255, 0.3);
+    color: #00d2ff;
+    box-shadow: 0 0 12px rgba(0, 210, 255, 0.1);
+}
+
+.panel-right {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.status-tray {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 10px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    font-size: 0.75rem;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.status-tray:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.panel-clock {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #cbd5e1;
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+/* GNOME/KDE Quick Settings Menu */
+.quick-settings-menu {
+    position: absolute;
+    right: 12px;
+    bottom: 54px;
+    width: 320px;
+    background: rgba(24, 28, 36, 0.96);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 15px 40px rgba(0,0,0,0.6);
+    padding: 16px;
+    display: none;
+    flex-direction: column;
+    gap: 16px;
+    z-index: 2000;
+}
+
+.quick-settings-menu.show {
+    display: flex;
+}
+
+.qs-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    padding-bottom: 12px;
+}
+
+.qs-user {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.user-avatar {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--color-accent);
+    color: #0f172a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.8rem;
+}
+
+.user-name {
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.qs-system-buttons {
+    display: flex;
+    gap: 8px;
+}
+
+.qs-sys-btn {
+    background: rgba(255, 255, 255, 0.08);
+    border: none;
+    color: white;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    transition: background 0.2s;
+}
+
+.qs-sys-btn:hover {
+    background: rgba(255, 255, 255, 0.16);
+}
+
+.qs-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.qs-tile {
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 28px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    padding: 0 16px;
+    gap: 10px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.qs-tile:hover {
+    background: rgba(255, 255, 255, 0.14);
+}
+
+.qs-tile.active {
+    background: var(--color-accent);
+    color: #0f172a;
+    font-weight: 600;
+}
+
+.qs-tile-icon {
+    font-size: 1.1rem;
+}
+
+.qs-tile-labels {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.qs-tile-title {
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.qs-tile-status {
+    font-size: 0.65rem;
+    opacity: 0.75;
+}
+
+.qs-sliders {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.qs-slider-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.qs-slider-icon {
+    font-size: 0.95rem;
+}
+
+.qs-slider {
+    flex: 1;
+    -webkit-appearance: none;
+    height: 4px;
+    border-radius: 2px;
+    background: rgba(255, 255, 255, 0.15);
+    outline: none;
+}
+
+.qs-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--color-accent);
+    cursor: pointer;
+}
+
+/* Welcome Window content scroll settings */
+.welcome-body-scroll {
+    height: 100%;
+    overflow-y: auto;
+    background: #0c0f12;
+    padding: 28px;
+    display: block !important;
+}
+
+.welcome-container {
+    max-width: 780px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+}
+
+.welcome-header-logo {
+    text-align: center;
+}
+
+.logo-container-large {
+    width: 90px;
+    height: 90px;
+    margin: 0 auto 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.welcome-logo-img {
+    max-width: 100%;
+    max-height: 100%;
+    filter: drop-shadow(0 0 15px rgba(0, 191, 255, 0.6));
+}
+
+.welcome-title-h1 {
+    font-size: 2.5rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 6px;
+}
+
+.glow-text {
+    background: linear-gradient(135deg, #00d2ff 0%, #0066ff 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 0 30px rgba(0, 210, 255, 0.2);
+}
+
+.subtitle {
+    font-size: 1.05rem;
+    color: #94a3b8;
+    font-weight: 300;
+}
+
+.welcome-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+.welcome-card {
+    background: rgba(30, 41, 59, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 16px;
+    padding: 20px;
+    transition: all 0.2s ease;
+}
+
+.welcome-card:hover {
+    transform: translateY(-2px);
+    background: rgba(30, 41, 59, 0.6);
+    border-color: rgba(0, 210, 255, 0.3);
+    box-shadow: 0 8px 25px rgba(0, 210, 255, 0.05);
+}
+
+.welcome-card h3 {
+    font-size: 1.15rem;
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: #f8fafc;
+}
+
+.welcome-card ul {
+    list-style: none;
+    padding: 0;
+}
+
+.welcome-card li {
+    font-size: 0.9rem;
+    margin-bottom: 6px;
+    color: #cbd5e1;
+}
+
+.welcome-card p {
+    font-size: 0.9rem;
+    color: #cbd5e1;
+    line-height: 1.5;
+}
+
+.app-links-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 10px;
+}
+
+.app-tag {
+    background: rgba(0, 210, 255, 0.1);
+    color: #00d2ff;
+    border: 1px solid rgba(0, 210, 255, 0.2);
+    border-radius: 8px;
+    padding: 4px 10px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.code-block-wrapper {
+    background: #090d10;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+    padding: 12px;
+    margin-top: 8px;
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    color: #38bdf8;
+    line-height: 1.4;
+}
+
+.code-block-wrapper code {
+    display: block;
+}
+
+.welcome-footer {
+    text-align: center;
+    margin-top: 12px;
+}
+
+.btn-explore {
+    background: linear-gradient(135deg, #00d2ff 0%, #0066ff 100%);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    padding: 12px 32px;
+    font-size: 1.05rem;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 4px 20px rgba(0, 102, 255, 0.4);
+    transition: all 0.2s ease;
+    margin-bottom: 12px;
+}
+
+.btn-explore:hover {
+    transform: scale(1.03);
+    box-shadow: 0 6px 25px rgba(0, 102, 255, 0.6);
+}
+
+.copyright {
+    font-size: 0.8rem;
+    color: #64748b;
+    font-weight: 300;
+}
+
+.desktop-icon .icon-img {
+    width: 44px;
+    height: 44px;
+    object-fit: contain;
+    filter: drop-shadow(0 4px 8px rgba(0,0,0,0.3));
+}

@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ROCKos Welcome & Test Environment</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Desktop Workspace -->
+    <div id="desktop">
+        
+        <!-- Desktop Grid (Icons) -->
+        <main id="desktop-icons">
+            <div class="desktop-icon" data-app="welcome">
+                <div class="icon-wrapper welcome-icon">
+                    <img src="logo.png" alt="Welcome" class="icon-img">
+                </div>
+                <span class="icon-label">Welcome</span>
+            </div>
+
+            <div class="desktop-icon" data-app="installer">
+                <div class="icon-wrapper installer-icon">
+                    <svg viewBox="0 0 24 24" width="40" height="40"><path fill="currentColor" d="M19 12v7H5v-7H3v7c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2v-7h-2zm-6 .67l2.59-2.58L17 11.5l-5 5-5-5 1.41-1.41L11 12.67V3h2v9.67z"/></svg>
+                </div>
+                <span class="icon-label">Install OS</span>
+            </div>
+            
+            <div class="desktop-icon" data-app="terminal">
+                <div class="icon-wrapper terminal-icon">
+                    <svg viewBox="0 0 24 24" width="40" height="40"><path fill="currentColor" d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm-8 12H6v-2h6v2zm4-4h-4v-2h4v2zm0-4H6V6h10v2z"/></svg>
+                </div>
+                <span class="icon-label">Konsole</span>
+            </div>
+            
+            <div class="desktop-icon" data-app="sysinfo">
+                <div class="icon-wrapper sysinfo-icon">
+                    <svg viewBox="0 0 24 24" width="40" height="40"><path fill="currentColor" d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-4 6h-4v2h4v2h-4v2h4v2H9V7h6v2z"/></svg>
+                </div>
+                <span class="icon-label">System Monitor</span>
+            </div>
+
+            <div class="desktop-icon" data-app="filemanager">
+                <div class="icon-wrapper filemanager-icon">
+                    <svg viewBox="0 0 24 24" width="40" height="40"><path fill="currentColor" d="M10 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z"/></svg>
+                </div>
+                <span class="icon-label">Dolphin Files</span>
+            </div>
+        </main>
+
+        <!-- Dynamic Windows Container -->
+        <div id="windows-container">
+
+            <!-- 0. WELCOME WINDOW (Identical to actual welcome_index.html in English) -->
+            <div class="window glassmorphism" id="win-welcome" style="z-index: 30; width: 840px; height: 550px; top: 50px; left: 100px;">
+                <div class="window-header">
+                    <div class="window-title">
+                        <img src="logo.png" width="16" height="16" class="win-title-icon" style="filter: drop-shadow(0 0 4px rgba(0, 191, 255, 0.6));">
+                        <span>Welcome to ROCKos</span>
+                    </div>
+                    <div class="window-controls">
+                        <button class="win-control-btn minimize" data-action="minimize"></button>
+                        <button class="win-control-btn maximize" data-action="maximize"></button>
+                        <button class="win-control-btn close" data-action="close"></button>
+                    </div>
+                </div>
+                <div class="window-body welcome-body-scroll">
+                    <div class="welcome-container">
+                        <header class="welcome-header-logo">
+                            <div class="logo-container-large">
+                                <img src="logo.png" alt="ROCKos Logo" class="welcome-logo-img">
+                            </div>
+                            <h1 class="glow-text welcome-title-h1">ROCKos</h1>
+                            <p class="subtitle">Debian & KDE Plasma Based Experimental Operating System</p>
+                        </header>
+
+                        <main class="welcome-grid">
+                            <!-- Card 1: Specs -->
+                            <div class="welcome-card">
+                                <div class="card-icon">💻</div>
+                                <h3>System Specifications</h3>
+                                <ul>
+                                    <li><strong>Operating System:</strong> <span>ROCKos 1.0 (Tuff)</span></li>
+                                    <li><strong>Kernel:</strong> <span>Linux 6.x (amd64/arm64)</span></li>
+                                    <li><strong>Desktop Environment:</strong> <span>KDE Plasma 5/6</span></li>
+                                    <li><strong>Package Manager:</strong> <span>APT (Debian)</span></li>
+                                </ul>
+                            </div>
+
+                            <!-- Card 2: Quick Start -->
+                            <div class="welcome-card">
+                                <div class="card-icon">⚡</div>
+                                <h3>Quick Start</h3>
+                                <p>ROCKos has all essential tools preloaded for your convenience:</p>
+                                <div class="app-links-tags">
+                                    <span class="app-tag">🌐 Firefox</span>
+                                    <span class="app-tag">🐚 Konsole Terminal</span>
+                                    <span class="app-tag">📁 Dolphin</span>
+                                    <span class="app-tag">⚙️ System Settings</span>
+                                </div>
+                            </div>
+
+                            <!-- Card 3: Terminal Commands -->
+                            <div class="welcome-card">
+                                <div class="card-icon">🛠️</div>
+                                <h3>Experimental Commands</h3>
+                                <p>Open terminal and install software to extend your ROCKos experience:</p>
+                                <div class="code-block-wrapper">
+                                    <code>sudo apt update</code>
+                                    <code>sudo apt install &lt;package-name&gt;</code>
+                                </div>
+                            </div>
+
+                            <!-- Card 4: Shortcuts -->
+                            <div class="welcome-card">
+                                <div class="card-icon">⌨️</div>
+                                <h3>Keyboard Shortcuts</h3>
+                                <ul>
+                                    <li><strong>Open Terminal:</strong> <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>T</kbd></li>
+                                    <li><strong>Application Finder:</strong> <kbd>Alt</kbd> + <kbd>Space</kbd></li>
+                                    <li><strong>Close App:</strong> <kbd>Alt</kbd> + <kbd>F4</kbd></li>
+                                    <li><strong>Show Desktop:</strong> <kbd>Super</kbd> + <kbd>D</kbd></li>
+                                </ul>
+                            </div>
+                        </main>
+
+                        <footer class="welcome-footer">
+                            <button class="btn-explore" onclick="closeApp('welcome')">Start Exploring ROCKos</button>
+                            <p class="copyright">ROCKos &copy; 2026. Developed by Mesut Ozan.</p>
+                        </footer>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 1. OS INSTALLER WINDOW (English only) -->
+            <div class="window glassmorphism" id="win-installer" style="z-index: 10; display: none;">
+                <div class="window-header">
+                    <div class="window-title">
+                        <svg viewBox="0 0 24 24" width="16" height="16" class="win-title-icon"><path fill="currentColor" d="M19 12v7H5v-7H3v7c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2v-7h-2zm-6 .67l2.59-2.58L17 11.5l-5 5-5-5 1.41-1.41L11 12.67V3h2v9.67z"/></svg>
+                        <span>ROCKos Installation Wizard</span>
+                    </div>
+                    <div class="window-controls">
+                        <button class="win-control-btn minimize" data-action="minimize"></button>
+                        <button class="win-control-btn maximize" data-action="maximize"></button>
+                        <button class="win-control-btn close" data-action="close"></button>
+                    </div>
+                </div>
+                <div class="window-body">
+                    <!-- Installer Sidebar -->
+                    <aside class="installer-sidebar">
+                        <div class="installer-logo">
+                            <span class="logo-rock">ROCK</span><span class="logo-os">os</span>
+                        </div>
+                        <ul class="installer-steps">
+                            <li class="active" data-step="1">Language</li>
+                            <li data-step="2">Architecture Test</li>
+                            <li data-step="3">User Account</li>
+                            <li data-step="4">Copying Files</li>
+                            <li data-step="5">Installation Complete</li>
+                        </ul>
+                    </aside>
+                    <!-- Installer Main Content -->
+                    <main class="installer-main">
+                        <!-- Step 1: Language -->
+                        <div class="installer-content-step active" id="inst-step-1">
+                            <h2>Welcome to ROCKos! 🚀</h2>
+                            <p>ROCKos is a high-performance, modern, English-localized Linux distribution that is fully compatible with both ARM64 (Apple M-series) and x64 (AMD64) processors.</p>
+                            <div class="lang-selection-boxes">
+                                <button class="lang-box active" data-install-lang="en">
+                                    <span class="flag">🇬🇧</span>
+                                    <span class="name">English</span>
+                                </button>
+                            </div>
+                            <div class="step-footer">
+                                <button class="btn btn-primary" onclick="installerNextStep(2)">Next</button>
+                            </div>
+                        </div>
+
+                        <!-- Step 2: Arch Check -->
+                        <div class="installer-content-step" id="inst-step-2">
+                            <h2>Hardware & Processor Compatibility</h2>
+                            <p>Your hardware has been successfully verified. ROCKos will automatically install the best matching ISO kernel for your CPU architecture.</p>
+                            
+                            <div class="arch-test-container">
+                                <div class="arch-card">
+                                    <div class="arch-title">ARM64 (Apple Silicon M1/M2/M3/M4)</div>
+                                    <div class="arch-status status-success">Compatible - Platform Detected (rockos-arm64.iso)</div>
+                                </div>
+                                <div class="arch-card">
+                                    <div class="arch-title">x86_64 / AMD64 (Intel & AMD)</div>
+                                    <div class="arch-status status-success">Compatible - Platform Detected (rockos-amd64.iso)</div>
+                                </div>
+                            </div>
+                            
+                            <div class="step-footer">
+                                <button class="btn btn-secondary" onclick="installerNextStep(1)">Back</button>
+                                <button class="btn btn-primary" onclick="installerNextStep(3)">Next</button>
+                            </div>
+                        </div>
+
+                        <!-- Step 3: User creation -->
+                        <div class="installer-content-step" id="inst-step-3">
+                            <h2>User Credentials</h2>
+                            <p>Create the default administrator account for the system.</p>
+                            
+                            <div class="form-group">
+                                <label for="inst-username">Your Name:</label>
+                                <input type="text" id="inst-username" value="rockos-user">
+                            </div>
+                            <div class="form-group">
+                                <label for="inst-hostname">Computer Name:</label>
+                                <input type="text" id="inst-hostname" value="rockos-pc">
+                            </div>
+                            <div class="form-group">
+                                <label for="inst-password">Password:</label>
+                                <input type="password" id="inst-password" value="1234">
+                            </div>
+
+                            <div class="step-footer">
+                                <button class="btn btn-secondary" onclick="installerNextStep(2)">Back</button>
+                                <button class="btn btn-primary" onclick="startInstallation()">Start Installation</button>
+                            </div>
+                        </div>
+
+                        <!-- Step 4: Copying files -->
+                        <div class="installer-content-step" id="inst-step-4">
+                            <h2>Installing ROCKos...</h2>
+                            <p>Extracting system files, configuring language packages, and setting up hardware drivers.</p>
+                            
+                            <div class="progress-bar-wrapper">
+                                <div class="progress-bar" id="install-progress"></div>
+                            </div>
+                            <div class="progress-percent" id="install-progress-text">0%</div>
+
+                            <div class="install-logs-box" id="install-logs">
+                                <!-- Log lines inserted dynamically -->
+                            </div>
+                        </div>
+
+                        <!-- Step 5: Complete -->
+                        <div class="installer-content-step" id="inst-step-5">
+                            <h2>Installation Complete! 🎉</h2>
+                            <p>The ROCKos simulation install finished successfully. You can now reboot the simulator to enjoy the system.</p>
+                            
+                            <div class="success-icon-wrapper">
+                                <svg viewBox="0 0 24 24" width="72" height="72" class="text-success"><path fill="currentColor" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                            </div>
+
+                            <div class="step-footer-centered">
+                                <button class="btn btn-primary" onclick="rebootSimulator()">Reboot System</button>
+                            </div>
+                        </div>
+                    </main>
+                </div>
+            </div>
+
+            <!-- 2. TERMINAL WINDOW -->
+            <div class="window glassmorphism" id="win-terminal" style="z-index: 11; display: none;">
+                <div class="window-header">
+                    <div class="window-title">
+                        <svg viewBox="0 0 24 24" width="16" height="16" class="win-title-icon"><path fill="currentColor" d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm-8 12H6v-2h6v2zm4-4h-4v-2h4v2zm0-4H6V6h10v2z"/></svg>
+                        <span>Konsole Terminal</span>
+                    </div>
+                    <div class="window-controls">
+                        <button class="win-control-btn minimize" data-action="minimize"></button>
+                        <button class="win-control-btn maximize" data-action="maximize"></button>
+                        <button class="win-control-btn close" data-action="close"></button>
+                    </div>
+                </div>
+                <div class="window-body terminal-body" onclick="focusTerminalInput()">
+                    <div class="terminal-content" id="terminal-output">
+                        <div class="terminal-welcome-text">Welcome to ROCKos v1.0 LTS Terminal.<br>Type 'help' for command list. Try running: 'neofetch', 'uname -a', 'ls', 'cat info.txt'.</div>
+                    </div>
+                    <div class="terminal-prompt-line">
+                        <span class="prompt-text">rockos-user@rockos-pc:~$</span>
+                        <input type="text" id="terminal-input" autocomplete="off" autofocus>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. SYSTEM MONITOR WINDOW -->
+            <div class="window glassmorphism" id="win-sysinfo" style="z-index: 9; display: none;">
+                <div class="window-header">
+                    <div class="window-title">
+                        <svg viewBox="0 0 24 24" width="16" height="16" class="win-title-icon"><path fill="currentColor" d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-4 6h-4v2h4v2h-4v2h4v2H9V7h6v2z"/></svg>
+                        <span>System Resource Monitor</span>
+                    </div>
+                    <div class="window-controls">
+                        <button class="win-control-btn minimize" data-action="minimize"></button>
+                        <button class="win-control-btn maximize" data-action="maximize"></button>
+                        <button class="win-control-btn close" data-action="close"></button>
+                    </div>
+                </div>
+                <div class="window-body window-body-padded sysinfo-body">
+                    <!-- Gauge Widgets -->
+                    <div class="sysinfo-gauges">
+                        <div class="gauge-card">
+                            <h3>CPU Usage</h3>
+                            <div class="gauge-circle-wrapper">
+                                <svg class="progress-ring" width="120" height="120">
+                                    <circle class="progress-ring__background" stroke="rgba(255,255,255,0.1)" stroke-width="8" fill="transparent" r="50" cx="60" cy="60"/>
+                                    <circle class="progress-ring__bar" id="cpu-ring" stroke="#00d2ff" stroke-width="8" fill="transparent" r="50" cx="60" cy="60" stroke-dasharray="314.16" stroke-dashoffset="314.16"/>
+                                </svg>
+                                <div class="gauge-value" id="cpu-value">0%</div>
+                            </div>
+                        </div>
+
+                        <div class="gauge-card">
+                            <h3>RAM Usage</h3>
+                            <div class="gauge-circle-wrapper">
+                                <svg class="progress-ring" width="120" height="120">
+                                    <circle class="progress-ring__background" stroke="rgba(255,255,255,0.1)" stroke-width="8" fill="transparent" r="50" cx="60" cy="60"/>
+                                    <circle class="progress-ring__bar" id="ram-ring" stroke="#00f685" stroke-width="8" fill="transparent" r="50" cx="60" cy="60" stroke-dasharray="314.16" stroke-dashoffset="314.16"/>
+                                </svg>
+                                <div class="gauge-value" id="ram-value">0%</div>
+                            </div>
+                            <div class="ram-details" id="ram-details">1.2 GB / 8.0 GB</div>
+                        </div>
+                    </div>
+
+                    <!-- System Info Details -->
+                    <div class="sysinfo-specs">
+                        <h3>System Specifications</h3>
+                        <table class="specs-table">
+                            <tr>
+                                <td class="spec-label">Operating System:</td>
+                                <td class="spec-val">ROCKos 1.0 LTS (Linux 6.14)</td>
+                            </tr>
+                            <tr>
+                                <td class="spec-label">Architecture:</td>
+                                <td class="spec-val">ARM64 (aarch64) / AMD64 (x86_64) Dual Compatibility</td>
+                            </tr>
+                            <tr>
+                                <td class="spec-label">Default Locale:</td>
+                                <td class="spec-val">en_US.UTF-8 (English)</td>
+                            </tr>
+                            <tr>
+                                <td class="spec-label">Kernel Status:</td>
+                                <td class="spec-val">Stable, Secure (QEMU virtualization bypassed)</td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. FILE MANAGER WINDOW -->
+            <div class="window glassmorphism" id="win-filemanager" style="z-index: 8; display: none;">
+                <div class="window-header">
+                    <div class="window-title">
+                        <svg viewBox="0 0 24 24" width="16" height="16" class="win-title-icon"><path fill="currentColor" d="M10 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z"/></svg>
+                        <span>Dolphin Files</span>
+                    </div>
+                    <div class="window-controls">
+                        <button class="win-control-btn minimize" data-action="minimize"></button>
+                        <button class="win-control-btn maximize" data-action="maximize"></button>
+                        <button class="win-control-btn close" data-action="close"></button>
+                    </div>
+                </div>
+                <div class="window-body filemanager-body">
+                    <!-- Sidebar directories -->
+                    <aside class="files-sidebar">
+                        <ul>
+                            <li class="active" data-dir="home">
+                                <svg viewBox="0 0 24 24" width="16" height="16" class="icon"><path fill="currentColor" d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+                                <span>Home</span>
+                            </li>
+                            <li data-dir="desktop">
+                                <svg viewBox="0 0 24 24" width="16" height="16" class="icon"><path fill="currentColor" d="M4 6h18V4H4c-1.1 0-2 .9-2 2v11H0v3h24v-3h-2V6c0-1.1-.9-2-2-2H4v2z"/></svg>
+                                <span>Desktop</span>
+                            </li>
+                            <li data-dir="documents">
+                                <svg viewBox="0 0 24 24" width="16" height="16" class="icon"><path fill="currentColor" d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>
+                                <span>Documents</span>
+                            </li>
+                        </ul>
+                    </aside>
+                    <!-- Main file grid -->
+                    <main class="files-main" id="files-grid">
+                        <!-- Filled dynamically based on current folder -->
+                    </main>
+                </div>
+            </div>
+
+            <!-- 5. WEB BROWSER WINDOW -->
+            <div class="window glassmorphism" id="win-browser" style="z-index: 7; display: none;">
+                <div class="window-header">
+                    <div class="window-title">
+                        <svg viewBox="0 0 24 24" width="16" height="16" class="win-title-icon"><path fill="currentColor" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.53c-.26-.81-1-1.4-1.9-1.4h-1v-3c0-.55-.45-1-1-1h-6v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+                        <span>Firefox Browser</span>
+                    </div>
+                    <div class="window-controls">
+                        <button class="win-control-btn minimize" data-action="minimize"></button>
+                        <button class="win-control-btn maximize" data-action="maximize"></button>
+                        <button class="win-control-btn close" data-action="close"></button>
+                    </div>
+                </div>
+                <div class="window-body browser-body">
+                    <!-- Browser Address Bar -->
+                    <div class="browser-navbar">
+                        <button class="nav-btn" onclick="browserBack()">
+                            <svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M15.41 16.58L10.83 12l4.58-4.58L14 6l-6 6 6 6 1.41-1.42z"/></svg>
+                        </button>
+                        <input type="text" class="browser-url-input" id="browser-url" value="https://rockos-project.org">
+                        <button class="nav-btn" onclick="loadBrowserUrl()">
+                            <svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M12 4V1L8 5l4 4V6c3.31 0 6 2.69 6 6 0 1.01-.25 1.97-.7 2.8l1.46 1.46C19.54 15.03 20 13.57 20 12c0-4.42-3.58-8-8-8zm-1.1 10.16L8.44 12.7 7.02 14.12 10.9 18l7.08-7.08-1.42-1.42-5.66 5.66z"/></svg>
+                        </button>
+                    </div>
+                    <!-- Browser content window -->
+                    <div class="browser-content" id="browser-viewport">
+                        <!-- Loaded dynamically -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- 6. FILE VIEWER MODAL DIALOG -->
+            <dialog id="file-viewer-dialog" class="glassmorphism file-viewer-dialog">
+                <div class="dialog-header">
+                    <span id="file-viewer-title">File Content</span>
+                    <button class="btn-close-dialog" onclick="document.getElementById('file-viewer-dialog').close()">×</button>
+                </div>
+                <div class="dialog-body">
+                    <pre id="file-viewer-content"></pre>
+                </div>
+            </dialog>
+
+        </div>
+
+        <!-- Taskbar / Bottom Panel (KDE Style) -->
+        <footer id="dock-container">
+            <div id="dock" class="glassmorphism">
+                <button id="start-menu-btn" title="Applications">
+                    <img src="logo.png" alt="ROCKos" class="start-logo">
+                </button>
+                
+                <!-- Window tabs in taskbar -->
+                <div id="taskbar-apps">
+                    <div class="taskbar-tab" data-app="welcome" onclick="openApp('welcome')">
+                        <img src="logo.png" width="14" height="14">
+                        <span>Welcome</span>
+                    </div>
+                    <div class="taskbar-tab" data-app="browser" onclick="openApp('browser')">
+                        <span>🌐</span>
+                        <span>Firefox</span>
+                    </div>
+                    <div class="taskbar-tab" data-app="filemanager" onclick="openApp('filemanager')">
+                        <span>📁</span>
+                        <span>Dolphin</span>
+                    </div>
+                    <div class="taskbar-tab" data-app="terminal" onclick="openApp('terminal')">
+                        <span>🐚</span>
+                        <span>Konsole</span>
+                    </div>
+                    <div class="taskbar-tab" data-app="sysinfo" onclick="openApp('sysinfo')">
+                        <span>📊</span>
+                        <span>Monitor</span>
+                    </div>
+                    <div class="taskbar-tab" data-app="installer" onclick="openApp('installer')">
+                        <span>💿</span>
+                        <span>Install OS</span>
+                    </div>
+                </div>
+                
+                <!-- System Status Tray -->
+                <div class="panel-right">
+                    <div class="status-tray" id="status-pill">
+                        <span class="tray-icon">🔊</span>
+                        <span class="tray-icon">📶</span>
+                        <span class="tray-icon">🔋</span>
+                        <span id="top-bar-lang-indicator">EN</span>
+                    </div>
+                    <div class="panel-clock" id="top-bar-clock">12:00</div>
+                </div>
+            </div>
+        </footer>
+
+        <!-- Quick Settings Menu (KDE style) -->
+        <div id="quick-settings-menu" class="quick-settings-menu glassmorphism">
+            <div class="qs-header">
+                <div class="qs-user">
+                    <span class="user-avatar">R</span>
+                    <span class="user-name">rockos-user</span>
+                </div>
+                <div class="qs-system-buttons">
+                    <button class="qs-sys-btn" id="qs-btn-lock" title="Lock Screen">🔒</button>
+                    <button class="qs-sys-btn" id="qs-btn-power" title="Power Options">🔌</button>
+                </div>
+            </div>
+            
+            <div class="qs-grid">
+                <div class="qs-tile active" id="qs-wifi">
+                    <div class="qs-tile-icon">📶</div>
+                    <div class="qs-tile-labels">
+                        <span class="qs-tile-title">Wi-Fi</span>
+                        <span class="qs-tile-status">ROCKos-Net</span>
+                    </div>
+                </div>
+                <div class="qs-tile active" id="qs-bluetooth">
+                    <div class="qs-tile-icon">✨</div>
+                    <div class="qs-tile-labels">
+                        <span class="qs-tile-title">Bluetooth</span>
+                        <span class="qs-tile-status">On</span>
+                    </div>
+                </div>
+                <div class="qs-tile active" id="qs-darkmode">
+                    <div class="qs-tile-icon">🌙</div>
+                    <div class="qs-tile-labels">
+                        <span class="qs-tile-title">Dark Style</span>
+                        <span class="qs-tile-status">On</span>
+                    </div>
+                </div>
+                <div class="qs-tile" id="qs-nightlight">
+                    <div class="qs-tile-icon">💡</div>
+                    <div class="qs-tile-labels">
+                        <span class="qs-tile-title">Night Light</span>
+                        <span class="qs-tile-status">Off</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="qs-sliders">
+                <div class="qs-slider-group">
+                    <span class="qs-slider-icon">🔊</span>
+                    <input type="range" class="qs-slider" min="0" max="100" value="80">
+                </div>
+                <div class="qs-slider-group">
+                    <span class="qs-slider-icon">☀️</span>
+                    <input type="range" class="qs-slider" min="0" max="100" value="70">
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Script File -->
+    <script src="script.js"></script>
+</body>
+</html>
